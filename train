@@ -1,0 +1,114 @@
+class Vagon {
+constructor(number = 0, seats = 0, passengers = 0) {
+this.number = number;
+this.seats = seats;
+this.passengers = passengers;
+}
+}
+
+class Train {
+constructor(model = “”, vagonsCount = 0) {
+this.model = model;
+this.vagonsCount = vagonsCount;
+this.vagons = [];
+}
+
+```
+show() {
+    console.log(`\nМодель потяга: ${this.model}`);
+    console.log(`Кількість вагонів: ${this.vagonsCount}`);
+    console.log("Інформація про вагони:");
+    
+    if (this.vagons.length == 0) {
+        console.log("  Вагонів немає");
+        return;
+    }
+
+    for (let i = 0; i < this.vagons.length; i++) {
+        console.log(`  Вагон №${this.vagons[i].number}: ${this.vagons[i].passengers}/${this.vagons[i].seats} пасажирів`);
+    }
+}
+
+addVagon(number, seats) {
+    const newVagon = new Vagon(number, seats, 0);
+    this.vagons.push(newVagon);
+    this.vagonsCount++;
+    console.log(`Додано вагон №${number} з ${seats} місцями`);
+}
+
+addPassenger(vagonNumber) {
+    let found = false;
+    
+    for (let i = 0; i < this.vagons.length; i++) {
+        if (this.vagons[i].number == vagonNumber) {
+            found = true;
+            
+            if (this.vagons[i].passengers < this.vagons[i].seats) {
+                this.vagons[i].passengers++;
+                console.log(`Пасажира додано у вагон №${vagonNumber}`);
+            } else {
+                console.log(`Помилка: вагон №${vagonNumber} заповнений`);
+            }
+            break;
+        }
+    }
+    
+    if (!found) {
+        console.log(`Помилка: вагон №${vagonNumber} не знайдено`);
+    }
+}
+
+copy() {
+    const newTrain = new Train(this.model, 0);
+    
+    for (let i = 0; i < this.vagons.length; i++) {
+        const vagon = this.vagons[i];
+        newTrain.vagons.push(new Vagon(vagon.number, vagon.seats, vagon.passengers));
+        newTrain.vagonsCount++;
+    }
+    
+    return newTrain;
+}
+```
+
+}
+
+console.log(“Створення порожнього потяга:”);
+const train1 = new Train();
+train1.show();
+
+console.log(”\n\nСтворення потяга з моделлю:”);
+const train2 = new Train(“Інтерсіті+”, 0);
+train2.show();
+
+console.log(”\n\nДодавання вагонів:”);
+train2.addVagon(1, 50);
+train2.addVagon(2, 60);
+train2.addVagon(3, 45);
+train2.show();
+
+console.log(”\n\nДодавання пасажирів:”);
+train2.addPassenger(1);
+train2.addPassenger(1);
+train2.addPassenger(2);
+train2.addPassenger(3);
+train2.addPassenger(3);
+train2.show();
+
+console.log(”\n\nСпроба додати пасажира у неіснуючий вагон:”);
+train2.addPassenger(5);
+
+console.log(”\n\nКопіювання потяга:”);
+const train3 = train2.copy();
+console.log(“Копія потяга:”);
+train3.show();
+
+console.log(”\n\nДодавання пасажира у копію:”);
+train3.addPassenger(1);
+train3.addPassenger(1);
+
+console.log(”\nОригінальний потяг:”);
+train2.show();
+
+console.log(”\nКопія потяга:”);
+train3.show();
